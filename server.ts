@@ -14,7 +14,7 @@ dotenv.config();
 const app = express();
 app.use(express.json());
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = 3000;
 
 // Lazy-initialized Gemini client with check
 let geminiClient: GoogleGenAI | null = null;
@@ -69,7 +69,7 @@ async function callOpenAITutor(prompt: string, systemInstruction?: string): Prom
       'Authorization': `Bearer ${apiKey}`
     },
     body: JSON.stringify({
-      model: process.env.OPENAI_MODEL || 'gpt-5.4-mini',
+      model: process.env.OPENAI_MODEL || 'gpt-5.1-mini',
       input: messages,
       temperature: 0.35,
       max_output_tokens: 2200

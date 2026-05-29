@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build:web"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_FLAGS = "--legacy-peer-deps"
+  NPM_CONFIG_REGISTRY = "https://registry.npmjs.org/"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
